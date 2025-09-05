@@ -1,0 +1,156 @@
+package swing;
+
+import java.awt.Color;
+import java.awt.FlowLayout;
+import javax.swing.*;
+import java.awt.event.*;
+
+public class calculator {
+    public static void main(String[] args) {
+        new Cal();
+    }
+}
+
+class Cal extends JFrame {
+    JTextField t1, t2;
+    JButton ad, sub, mul, div, clear;
+    JButton[] numberButtons;
+    JButton dot;
+    JLabel result;
+
+    JTextField activeField;
+
+    public Cal() {
+        
+
+        
+        t1 = new JTextField(20);
+        t2 = new JTextField(20);
+        
+        // background and text color
+        t1.setBackground(Color.BLACK);
+        t1.setForeground(Color.WHITE);
+
+        t2.setBackground(Color.BLACK);
+        t2.setForeground(Color.WHITE);
+        
+        ad = new JButton("ADDITION");
+        sub = new JButton("SUBTRACTION");
+        mul = new JButton("MULTIPLICATION");
+        div = new JButton("DIVISION");
+        clear = new JButton("CLEAR");
+
+        result = new JLabel("Result");
+
+        numberButtons = new JButton[10];
+        dot = new JButton(".");
+
+        // Default focus
+        activeField = t1;
+
+        // Set focus tracking
+        t1.addFocusListener(new FocusAdapter() {
+            public void focusGained(FocusEvent e) {
+                activeField = t1;
+            }
+        });
+
+        t2.addFocusListener(new FocusAdapter() {
+            public void focusGained(FocusEvent e) {
+                activeField = t2;
+            }
+        });
+
+        // Add text fields
+        add(t1);
+        add(t2);
+
+        // Add digit buttons 0–9
+        for (int i = 0; i <= 9; i++) {
+            int num = i;
+            numberButtons[i] = new JButton(String.valueOf(i));
+            numberButtons[i].addActionListener(e -> {
+                activeField.setText(activeField.getText() + num);
+            });
+            add(numberButtons[i]);
+        }
+
+        // Add decimal point button
+        dot.addActionListener(e -> {
+            activeField.setText(activeField.getText() + ".");
+        });
+        add(dot);
+
+        // Add operation buttons
+        add(ad);
+        add(sub);
+        add(mul);
+        add(div);
+        add(clear);
+        add(result);
+
+        // Logic for addition
+        ad.addActionListener(ae -> {
+            try {
+                double v1 = Double.parseDouble(t1.getText());
+                double v2 = Double.parseDouble(t2.getText());
+                double value = v1 + v2;
+                result.setText(String.format("Result: %.2f", value));
+            } catch (NumberFormatException e) {
+                result.setText("Invalid input!");
+            }
+        });
+
+        // Logic for subtraction
+        sub.addActionListener(ae -> {
+            try {
+                double v1 = Double.parseDouble(t1.getText());
+                double v2 = Double.parseDouble(t2.getText());
+                double value = v1 - v2;
+                result.setText(String.format("Result: %.2f", value));
+            } catch (NumberFormatException e) {
+                result.setText("Invalid input!");
+            }
+        });
+
+        // Logic for multiplication
+        mul.addActionListener(ae -> {
+            try {
+                double v1 = Double.parseDouble(t1.getText());
+                double v2 = Double.parseDouble(t2.getText());
+                double value = v1 * v2;
+                result.setText(String.format("Result: %.2f", value));
+            } catch (NumberFormatException e) {
+                result.setText("Invalid input!");
+            }
+        });
+
+        // Logic for division
+        div.addActionListener(ae -> {
+            try {
+                double v1 = Double.parseDouble(t1.getText());
+                double v2 = Double.parseDouble(t2.getText());
+                if (v2 == 0) {
+                    result.setText("Error: Divide by zero");
+                } else {
+                    double value = v1 / v2;
+                    result.setText(String.format("Result: %.2f", value));
+                }
+            } catch (NumberFormatException e) {
+                result.setText("Invalid input!");
+            }
+        });
+
+        // Clear logic
+        clear.addActionListener(ae -> {
+            t1.setText("");
+            t2.setText("");
+            result.setText("Result");
+        });
+
+        setLayout(new FlowLayout());
+        setSize(450, 500);
+        setVisible(true);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+    }
+}
